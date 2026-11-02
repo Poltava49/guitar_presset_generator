@@ -209,3 +209,57 @@ def test_unknown_provider_fails_before_network(monkeypatch: pytest.MonkeyPatch) 
     response = client.post("/api/generate", json={"prompt": "warm clean", "mode": "ai"})
     assert response.status_code == 502
     assert client.get("/api/health").json()["configured"] is False
+
+
+def test_song_reference_is_grounded_and_keeps_user_settings(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("AI_PROVIDER", "ollama")
+    calls: list[httpx.Request] = []
+
+    async def respond(request: httpx.Request) -> httpx.Response:
+        calls.append(request)
+        return httpx.Response(
+            200, json={"message": {"content": demo_intent("metal").model_dump_json()}}
+        )
+
+    original_client = httpx.AsyncClient
+    monkeypatch.setattr(
+        "guitar_preset.providers.httpx.AsyncClient",
+        lambda **kwargs: original_client(transport=httpx.MockTransport(respond), **kwargs),
+    )
+    response = client.post(
+        "/api/generate",
+        json={
+            "prompt": "как у metallica-master of puppets",
+            "mode": "ai",
+            "pickup": "neck",
+        },
+    )
+    assert response.status_code == 200
+    payload = json.loads(calls[0].content)
+    assert (
+        "curated_reference_hints_not_training_or_audio_analysis"
+        in payload["messages"][0]["content"]
+    )
+    assert '"selected_part": "rhythm"' in payload["messages"][0]["content"]
+    assert json.loads(payload["messages"][1]["content"])["pickup"] == "neck"
+    plan = response.json()["plan"]
+    assert plan["pickup"] == "neck"
+    assert "основной перегруженный ритм" in " ".join(plan["warnings"])
+    assert "Mess4 LD" in next(b for b in plan["chain"] if b["kind"] == "amp")["recommendation"]
+
+
+def test_explicit_clean_song_part_does_not_inherit_rhythm_in_demo() -> None:
+    response = client.post(
+        "/api/generate",
+        json={
+            "prompt": "Чистая середина Metallica Master of Puppets",
+            "mode": "demo",
+        },
+    )
+    plan = response.json()["plan"]
+    assert plan["source"] == "demo"
+    assert plan["intent"]["character"] == "clean"
+    assert "чистая партия" in " ".join(plan["warnings"])
+    assert "Mess4 LD" not in next(b for b in plan["chain"] if b["kind"] == "amp")["recommendation"]

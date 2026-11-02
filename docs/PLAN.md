@@ -23,3 +23,11 @@ the device/editor and cannot be replaced by automated XML tests.
 - Verify algorithm parameter order, ranges, cabinet/IR references and pedal routing.
 - Add golden files and editor-import acceptance checks per firmware.
 - Expand complete chain generation and add saved presets and listening comparisons.
+
+## Song-reference scenario
+
+Issue #4 adds bounded, sourced context for Metallica — Master of Puppets.
+Main distorted rhythm is assumed unless clean/interlude/lead is requested explicitly.
+The local model receives reference context while explicit user requests keep priority.
+Full native generation without a template remains tracked in issue #3; see
+[standalone feasibility](standalone-feasibility.md) for the exact missing evidence.

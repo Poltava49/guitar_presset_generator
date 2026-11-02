@@ -1,4 +1,5 @@
 from .domain import EffectBlock, GenerateRequest, ToneIntent, TonePlan
+from .reference_tones import resolve_reference
 
 
 def demo_intent(prompt: str) -> ToneIntent:
@@ -6,6 +7,9 @@ def demo_intent(prompt: str) -> ToneIntent:
     text = prompt.casefold()
     heavy = any(word in text for word in ("metal", "метал", "heavy", "тяж", "distort"))
     clean = any(word in text for word in ("clean", "чист", "jazz", "джаз"))
+    reference = resolve_reference(prompt)
+    if reference is not None and reference.part == "clean":
+        clean, heavy = True, False
     gain = 78 if heavy else 16 if clean else 48
     ambient = any(word in text for word in ("ambient", "эмбиент", "простран", "космос"))
     return ToneIntent(
@@ -50,6 +54,19 @@ def build_plan(request: GenerateRequest, intent: ToneIntent) -> TonePlan:
         "Начните с низкой громкости: уровень и отсутствие клиппинга проверяются на слух.",
         "Профиль GRG170DX предполагает штатную HSH-конфигурацию; год и замены не определены.",
     ]
+    reference = resolve_reference(request.prompt)
+    if reference is not None:
+        warnings.insert(0, reference.assumption)
+        warnings.insert(1, reference.limitations[0])
+        if reference.part == "rhythm":
+            amp_character = (
+                "Mess4 LD — стартовый Mesa-подобный вариант для этого референса; "
+                "не точная модель студийного усилителя"
+            )
+            warnings.append(
+                "Для основного ритма рекомендуем bridge humbucker; "
+                "ваш выбранный звукосниматель сохраняется."
+            )
     if request.mode == "demo":
         warnings.insert(0, "Демо: результат создан эвристикой, а не нейросетью.")
     if request.output == "amp_input":

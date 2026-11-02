@@ -7,6 +7,7 @@ import httpx
 from pydantic import ValidationError
 
 from .domain import GenerateRequest, ToneIntent
+from .reference_tones import resolve_reference
 
 
 class ProviderError(Exception):
@@ -87,6 +88,11 @@ async def generate_intent(request: GenerateRequest) -> ToneIntent:
         "effect names. Never promise an exact artist tone. Schema: "
         + json.dumps(ToneIntent.model_json_schema(), ensure_ascii=False)
     )
+    reference = resolve_reference(request.prompt)
+    if reference is not None:
+        system += "\nCurated reference context: " + json.dumps(
+            reference.as_context(), ensure_ascii=False
+        )
     payload: dict[str, object] = {
         "model": config.model,
         "messages": [
