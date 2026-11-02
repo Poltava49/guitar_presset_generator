@@ -1,5 +1,115 @@
-# Guitar Preset Generator
+# Tonecraft — Guitar Preset Generator
 
-Prompt-driven tone planning for Valeton GP-100 and Ibanez GRG170DX.
+Локальное приложение: описание звука → план настроек для **Valeton GP-100** и
+**Ibanez GRG170DX**. Нейросеть работает на вашем Mac через Ollama.
 
-Implementation is tracked in issue #1. See `docs/PLAN.md`.
+## Что уже работает
+
+- Русский интерфейс, примеры промптов, выбор звукоснимателя и подключения.
+- Локальная **Qwen3.5-4B Q4_K_M**, JSON Schema и повторная Pydantic-валидация.
+- Отдельный деморежим без нейросети, явно обозначенный в результате.
+- Цепочка эффектов, относительные параметры и скачивание JSON-плана.
+- Частичный экспорт **`.prst` XML** на основе вашего пресета GP-100 Editor.
+- Тесты, типизация, линтинг, форматирование, security и GitHub Actions.
+
+## Запуск
+
+Python 3.12–3.14. Для macOS M2 / 16 ГБ выбран `qwen3.5:4b`: модель занимает
+около 4 ГБ на диске, дополнительная память нужна для контекста и runtime.
+Большие модели не требуются для первого этапа. Качество и скорость зависят от промпта.
+
+```sh
+./scripts/setup.sh
+./scripts/setup-ollama.sh
+```
+
+В первом терминале:
+
+```sh
+./scripts/ollama.sh serve
+```
+
+Во втором терминале, после запуска Ollama:
+
+```sh
+./scripts/ollama.sh pull qwen3.5:4b
+./scripts/run.sh
+```
+
+Откройте <http://127.0.0.1:8731>. API: <http://127.0.0.1:8731/docs>.
+В VS Code выберите задачу **Start Tonecraft**. Настройки проекта указывают на `.venv`.
+Остановка сервера — `Ctrl+C` в его терминале. Ollama запускается отдельно;
+приложение не устанавливает системный сервис и не добавляет автозапуск.
+
+Runtime и веса хранятся в `.runtime/`, окружение — `.venv/`, конфигурация — `.env`.
+Эти каталоги/файлы исключены из Git. Installer закрепляет Ollama 0.40.13 и проверяет
+SHA-256 официального release asset. Сторонние лицензии находятся рядом с runtime.
+Тег модели может обновляться: для повторяемых экспериментов сохраните digest из
+`./scripts/ollama.sh list` вместе с результатами.
+
+Если модель ещё не установлена, выберите **Демонстрация · без нейросети**.
+При ошибке AI приложение возвращает ошибку, не подменяет результат демо и не
+отправляет запрос в облако автоматически.
+
+## Как получить `.prst`
+
+1. В официальном GP-100 Editor экспортируйте **один** свой пресет `.prst`.
+2. Для native export в этой версии используйте AMP **UK 800** или **Mess4 LD**,
+   характер `crunch`/`high_gain`, выход в наушники/линию либо return.
+3. Сгенерируйте план и загрузите исходный файл в блок экспорта.
+4. Просмотрите список реально применяемых настроек и ограничения, скачайте копию.
+5. Проверьте импорт в редакторе и звучание на тихой громкости.
+
+Экспорт меняет Gain, Presence, Bass, Middle, Treble существующего AMP;
+Mix существующих M-Echo/Room, если эти алгоритмы есть в шаблоне. Для return
+отключается CAB. Параметры пересчитываются линейно из относительных значений.
+Модель усилителя, кабинет, IR, Master, gate, drive, EQ, modulation, delay time,
+маршрутизация и expression сохраняются из шаблона. Неподдерживаемый шаблон
+отклоняется. Экспорт во вход комбо и clean native presets пока недоступны.
+
+**Это частичное применение плана, а не полная генерация native цепочки с нуля.**
+Схема основана на публичных образцах и community reverse engineering.
+Импорт в реальный GP-100 Editor и аппаратная совместимость ещё не проверены.
+JSON-план не является импортируемым пресетом GP-100.
+
+## Конфигурация AI
+
+По умолчанию `.env.example` использует локальный Ollama:
+
+```dotenv
+AI_PROVIDER=ollama
+OLLAMA_BASE_URL=http://127.0.0.1:11434
+OLLAMA_MODEL=qwen3.5:4b
+```
+
+Ключ не нужен. Промпты обрабатываются локально при этой конфигурации. Интернет
+нужен для первоначальной загрузки runtime, зависимостей и весов. Нейросеть
+интерпретирует описание, но не слушает гитару и не моделирует её аудиосигнал.
+Штатный профиль гитары HSH — предположение; год выпуска и замена датчиков неизвестны.
+
+Опциональный облачный адаптер включается только явно: `AI_PROVIDER=openai`,
+`OPENAI_API_KEY`, `OPENAI_MODEL`. `OPENAI_BASE_URL` по умолчанию указывает на OpenAI.
+Выбранная модель должна поддерживать strict JSON Schema Chat Completions.
+В этом режиме запрос передаётся выбранному провайдеру; локальная конфигурация
+не использует эти значения. Не добавляйте `.env` или ключи в Git.
+
+## Разработка
+
+```sh
+make check PYTHON=.venv/bin/python
+make format PYTHON=.venv/bin/python
+```
+
+Зависимости закреплены в `requirements.lock`, установка выполняется с constraints.
+CI проверяет Python 3.12–3.14. Изменения: issue → branch → commit → PR → CI → merge.
+Подробности: [CI](docs/CI.md), [план](docs/PLAN.md),
+[архитектура](docs/ARCHITECTURE.md), [формат GP-100](docs/gp100-format.md).
+
+## Источники
+
+- [Официальная спецификация Ibanez GRG170DX](https://www.ibanez.com/jp/products/detail/grg170dx_2y_05.html)
+- [Qwen3.5-4B, веса и Apache 2.0](https://huggingface.co/Qwen/Qwen3.5-4B)
+- [Модель в Ollama](https://ollama.com/library/qwen3.5:4b)
+- [Ollama Structured Outputs](https://docs.ollama.com/capabilities/structured-outputs)
+- [OpenAI Structured Outputs, опциональный адаптер](https://developers.openai.com/api/docs/guides/structured-outputs)
+- [Референс CI best-offer-bot](https://github.com/Poltava49/best-offer-bot)

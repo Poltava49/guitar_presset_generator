@@ -4,7 +4,7 @@ Tracked in GitHub issue #1.
 
 1. Research official hardware specifications and community GP-100 preset XML.
 2. Build a local FastAPI app with a static Russian interface and isolated Python environment.
-3. Separate prompt interpretation, validated tone plan and processor-specific export.
+3. Use local Qwen3.5-4B via Ollama; separate tone intent and processor-specific export.
 4. Add a server-side AI provider; expose an explicitly labelled offline demonstration.
 5. Export only verified fields of a user-supplied GP-100 template, preserving unknown fields.
 6. Adapt applicable CI checks from best-offer-bot; validate locally and in a pull request.
