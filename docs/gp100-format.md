@@ -10,6 +10,8 @@ The Valeton GP-100 `.prst` export is UTF-8 XML. It must not use the GP-200 binar
 - [Independent XML sorter implementation](https://github.com/ciyi/Valeton-GP-Preset-Sorter/blob/master/GP%20Preset%20Sorter/Form1.cs): edits existing XML, preserves other nodes and exports `.prst`; README reports testing GP-100 firmware 1.7.
 - [Community editor factual catalog](https://github.com/navytuner/gp100-editor/blob/main/constants.py): algorithm IDs and ordered controls, reportedly generated from official editor `algorithm.xml` V1.5.1. This repository is GPL-3.0; its implementation was not copied. The adapter independently implements a small whitelist of catalog facts.
 
+- [Independent editor catalogue backup.xml](https://github.com/joseloc300/GP-100-App-Fix/blob/main/v1.2.0/backup.xml): editor 1.2.0 / firmware 1.5 catalogue independently confirms the five whitelisted algorithm IDs, ordered controls and bounds. It does not prove compatibility with every later firmware.
+
 ## Supported edits
 
 The adapter accepts one **user-owned exported patch**, preserves metadata and unknown XML fields, and changes its name, patch volume, BPM, module on/off flags, or a limited set of parameters **of the algorithm already in that patch**. It never substitutes algorithms, IR slots, expression assignments, firmware or routing. Unknown requested parameters cause an error, rather than a guessed output.

@@ -103,7 +103,8 @@ make format PYTHON=.venv/bin/python
 Зависимости закреплены в `requirements.lock`, установка выполняется с constraints.
 CI проверяет Python 3.12–3.14. Изменения: issue → branch → commit → PR → CI → merge.
 Подробности: [CI](docs/CI.md), [план](docs/PLAN.md),
-[архитектура](docs/ARCHITECTURE.md), [формат GP-100](docs/gp100-format.md).
+[архитектура](docs/ARCHITECTURE.md), [формат GP-100](docs/gp100-format.md),
+[фактическая проверка](docs/VALIDATION.md).
 
 ## Источники
 
