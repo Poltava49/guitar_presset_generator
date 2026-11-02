@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#121512"><title>Tonecraft · GP-100</title>
+  <link rel="stylesheet" href="/static/style.css"><script src="/static/app.js" defer></script>
+</head>
+<body>
+<header><a href="/" class="brand"><span class="mark">≋</span> TONECRAFT <small>LOCAL TONE LAB</small></a><span class="status" id="status">Проверка сервера…</span></header>
+<main>
+  <section class="intro"><div><p class="eyebrow">ОТ ИДЕИ К ГИТАРНОМУ ЗВУКУ</p><h1>Опиши звук.<br><em>Найди свой тон.</em></h1><p class="sub">Преврати описание в цепочку эффектов для своей гитары. Локальная модель, понятные настройки и экспорт для GP-100.</p></div><div class="device" aria-label="Valeton GP-100"><div class="device-top"><span>VALETON</span><small>GP-100</small></div><div class="screen"><small>YOUR NEXT SOUND</small><strong id="screen-name">UNTITLED TONE</strong><span>AMP → CAB → DLY → RVB</span></div><div class="knobs"><i></i><i></i><i></i><i></i></div><div class="pedals"><b>01</b><b>02</b><div>EXPRESSION</div></div></div></section>
+  <div class="workspace">
+  <section class="panel composer"><div class="section-heading"><span class="step">01</span><h2>Каким будет твой звук?</h2></div>
+    <form id="tone-form"><label for="prompt">Описание звука</label><textarea id="prompt" name="prompt" rows="5" minlength="3" maxlength="2000" required placeholder="Плотный ритм в духе альтернативного метала: упругие низы, читаемые аккорды, немного пространства…"></textarea>
+    <div class="examples"><button type="button" data-prompt="Хочу звук ритм-гитары как у Metallica — Master of Puppets">Master of Puppets</button><button type="button" data-prompt="Прозрачный чистый звук для арпеджио, мягкая атака, лёгкое эхо и комната">Чистое арпеджио</button><button type="button" data-prompt="Плотный металл ритм: сухая атака, упругий бас и читаемая середина">Металл-ритм</button><button type="button" data-prompt="Поющий лид с выразительной серединой и длинным атмосферным дилеем">Атмосферный лид</button></div>
+    <div class="fields"><div><label for="processor">Процессор</label><select id="processor"><option value="valeton_gp100">Valeton GP-100</option></select></div><div><label for="guitar">Гитара</label><select id="guitar"><option value="ibanez_grg170dx">Ibanez GRG170DX · HSH</option></select></div><div><label for="pickup">Звукосниматель</label><select id="pickup"><option value="bridge">Бридж · хамбакер</option><option value="neck">Нек · хамбакер</option><option value="middle">Средний · сингл</option><option value="position_2">Позиция 2</option><option value="position_4">Позиция 4</option></select></div><div><label for="output">Подключение</label><select id="output"><option value="headphones_line">Наушники / линия</option><option value="amp_input">Во вход комбо</option><option value="amp_return">В return усилителя</option></select></div></div>
+    <label for="mode">Генератор</label><select id="mode"><option value="ai">Локальная нейросеть · Qwen3.5</option><option value="demo">Демонстрация · без нейросети</option></select><p class="hint">Локальный AI работает через Ollama. Демо использует простые правила и не требует модели.</p>
+    <button class="primary" type="submit" id="generate">Сгенерировать звук <span>↗</span></button><p id="error" role="alert" class="error" hidden></p></form>
+  </section>
+  <section class="panel result"><div class="section-heading"><span class="step">02</span><h2>Твой пресет</h2><span id="source" class="tag">ОЖИДАНИЕ</span></div><div id="empty"><div class="wave" aria-hidden="true">▂ ▄ ▆ █ ▆ ▃ ▅ ▇ ▄ ▂</div><h3>Здесь начинается твой звук</h3><p>Опиши характер, перегруз и пространство.<br>Мы предложим отправную точку для настройки.</p></div><div id="result" hidden><h3 id="tone-name"></h3><p id="explanation"></p><div id="chain"></div><div id="warnings" class="notice"></div><button type="button" class="secondary" id="download-json">Скачать план настроек · JSON ↓</button></div>
+  </section>
+  </div>
+  <section class="panel export"><div class="section-heading"><span class="step">03</span><h2>Экспорт в GP-100</h2><span class="tag">TEMPLATE .PRST</span></div><p>Экспортируй один пресет из официального редактора Valeton и выбери его здесь. Мы изменим только проверенные параметры уже выбранных алгоритмов. Кабинет, IR, маршрутизация и остальные блоки сохранятся из шаблона.</p><div class="export-row"><label class="file-label" for="template">Выбрать исходный .prst<input id="template" type="file" accept=".prst,application/xml,text/xml"></label><span id="template-name">Файл не выбран</span><button type="button" id="download-prst" class="secondary" disabled>Скачать изменённый .prst ↓</button></div><div id="template-info" class="hint"></div><div id="export-preview" class="notice" hidden></div><p class="hint">MVP сохраняет типы эффектов из шаблона. Это частичное применение плана, а не создание произвольной цепочки с нуля. Совместимость требует проверки импортом в GP-100 Editor и на процессоре.</p><p id="export-error" role="alert" class="error" hidden></p></section>
+  <footer><span>TONECRAFT / GP-100 LAB</span><span>Начни с тихой громкости. Слушай. Подстраивай.</span></footer>
+</main>
+</body></html>
