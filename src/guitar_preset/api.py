@@ -7,15 +7,23 @@ from fastapi.staticfiles import StaticFiles
 from .domain import GenerateRequest, GenerateResponse
 from .generator import build_plan, demo_intent
 from .native_api import router
+from .preset_api import router as preset_router
 from .providers import ProviderError, generate_intent, provider_status
 
 app = FastAPI(title="Guitar Preset Generator", version="0.1.0")
 app.include_router(router)
+app.include_router(preset_router)
 
 
 @app.get("/api/health")
 def health() -> dict[str, str | bool]:
-    return {"status": "ok", "native_export": "unverified", **provider_status()}
+    return {
+        "status": "ok",
+        "native_export": "experimental_xml",
+        "template_required": False,
+        "hardware_verified": False,
+        **provider_status(),
+    }
 
 
 @app.post("/api/generate", response_model=GenerateResponse)

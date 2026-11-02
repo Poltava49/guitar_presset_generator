@@ -1,6 +1,7 @@
 from typing import Protocol
 
 from .domain import TonePlan
+from .standalone import build_standalone
 
 
 class ExportAdapter(Protocol):
@@ -17,7 +18,9 @@ class TonePlanJSONAdapter:
 
 
 class NativeGP100Adapter:
-    """Unavailable until a verified native format and import fixture exist."""
+    """Original native XML export; editor/hardware acceptance remains unverified."""
+
+    extension = ".prst"
 
     def export(self, plan: TonePlan) -> bytes:
-        raise NotImplementedError("GP-100 native export has not been verified")
+        return build_standalone(plan.intent.model_dump(), plan.output)[0]
