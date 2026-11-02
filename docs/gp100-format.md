@@ -15,7 +15,7 @@ The Valeton GP-100 `.prst` export is UTF-8 XML. It must not use the GP-200 binar
 The adapter accepts one **user-owned exported patch**, preserves metadata and unknown XML fields, and changes its name, patch volume, BPM, module on/off flags, or a limited set of parameters **of the algorithm already in that patch**. It never substitutes algorithms, IR slots, expression assignments, firmware or routing. Unknown requested parameters cause an error, rather than a guessed output.
 
 | Module | Existing algorithm | Decimal ID | Parameter order |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | AMP | UK 800 | 117440565 | Gain, PRES, Master, Bass, Middle, Treble |
 | AMP | Mess4 LD | 117440597 | Gain, PRES, Master, Bass, Middle, Treble |
 | DST | Green OD | 50331648 | Gain, Tone, VOL |
