@@ -46,3 +46,19 @@ The original standalone native serializer was independently cross-checked agains
 the official catalogue across27 character/output/extreme-control combinations and
 864 parameter values. The user no longer needs to supply a base preset.
 Acceptance by official Editor and actual hardware remains unverified.
+
+## Ten-second audio preview (#11)
+
+Local `make check` passed on Node24.22.2 and Python3.14.7:93 Python tests
+(94.05% coverage),19 Node test entries, Ruff, formatting, mypy, dotenv-linter,
+Bandit and pip-audit. Audio tests exercise bounded WAV parsing, deterministic
+source generation, graph construction, route bypass, finite samples, ten-second
+buffer contracts and player cancellation/recovery using fake Web Audio contexts.
+They do not simulate the browser DSP or prove perceptual tone quality.
+Independent review identified and fixed stale playback, malformed RIFF inputs,
+failed source-start cleanup and closed-context reuse after page restoration.
+
+No browser surface was available in this session, so real browser audio rendering,
+listening, autoplay-policy behavior and visual layout remain unverified.
+Approximate preview is explicitly labelled; native GP-100 compatibility and sound
+still require the official editor and hardware.
