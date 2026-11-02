@@ -8,19 +8,57 @@ class StrictModel(BaseModel):
 
 
 class ToneIntent(StrictModel):
-    name: str = Field(min_length=1, max_length=40)
-    gain: int = Field(ge=0, le=100)
-    bass: int = Field(ge=0, le=100)
-    mids: int = Field(ge=0, le=100)
-    treble: int = Field(ge=0, le=100)
-    presence: int = Field(ge=0, le=100)
-    compression: int = Field(ge=0, le=100)
-    gate: int = Field(ge=0, le=100)
-    delay_mix: int = Field(ge=0, le=50)
-    delay_ms: int = Field(ge=20, le=1000)
-    reverb_mix: int = Field(ge=0, le=50)
-    character: Literal["clean", "crunch", "high_gain"]
-    explanation: str = Field(min_length=1, max_length=1200)
+    name: str = Field(min_length=1, max_length=40, description="Short descriptive tone name.")
+    gain: int = Field(
+        ge=0,
+        le=100,
+        description="Preamp distortion amount, NOT loudness. Clean usually 0–25; crunch 30–60.",
+    )
+    bass: int = Field(ge=0, le=100, description="Low-frequency EQ; 50 is neutral.")
+    mids: int = Field(ge=0, le=100, description="Mid-frequency EQ; 50 is neutral.")
+    treble: int = Field(ge=0, le=100, description="High-frequency EQ; 50 is neutral.")
+    presence: int = Field(
+        ge=0, le=100, description="Upper-frequency bite; lower for a soft warm tone."
+    )
+    compression: int = Field(
+        ge=0,
+        le=100,
+        description="Dynamics compression. 0 is off; keep low to preserve picking dynamics.",
+    )
+    gate: int = Field(
+        ge=0,
+        le=100,
+        description=(
+            "Noise-gate intensity, NOT delay. 0 is off; clean usually 0–15. "
+            "High values can cut quiet notes and sustain."
+        ),
+    )
+    delay_mix: int = Field(
+        ge=0,
+        le=50,
+        description=(
+            "Echo wet level, 0 disables delay. Dry, no delay or almost no delay => 0; "
+            "subtle requested audible echo usually 5–12."
+        ),
+    )
+    delay_ms: int = Field(
+        ge=20,
+        le=1000,
+        description="Time between echo repeats in milliseconds; ignored when delay_mix is 0.",
+    )
+    reverb_mix: int = Field(
+        ge=0,
+        le=50,
+        description="Reverb wet level, 0 is off. Dry => 0; small room usually 5–12.",
+    )
+    character: Literal["clean", "crunch", "high_gain"] = Field(
+        description="Distortion category; clean must remain clean rather than heavily overdriven.",
+    )
+    explanation: str = Field(
+        min_length=1,
+        max_length=1200,
+        description="Concise Russian explanation consistent with the actual control values.",
+    )
 
 
 class GenerateRequest(StrictModel):

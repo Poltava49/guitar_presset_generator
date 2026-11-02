@@ -19,7 +19,7 @@ User-owned GP-100 XML + validated ToneIntent
 
 AI generates semantic controls, never XML, hardware IDs or executable code.
 The default provider is local Ollama, `qwen3.5:4b`, thinking disabled, context 4096,
-output limit 1600 tokens, 120-second timeout. The model choice targets an Apple M2
+output limit 1600 tokens, 120-second timeout. Ollama selected its MLX/NVFP4 artifact on this Mac. The model choice targets an Apple M2
 with 16 GiB memory. A model's general benchmarks do not establish guitar-tone quality;
 validate representative Russian prompts and compare actual listening results.
 
