@@ -91,10 +91,15 @@ class TonePlan(StrictModel):
 
 
 class FormatStatus(StrictModel):
-    native_export_supported: bool = False
+    native_export_supported: bool = True
+    native_format: Literal[".prst"] = ".prst"
+    hardware_verified: bool = False
     format: Literal["guitar-tone-plan"] = "guitar-tone-plan"
     extension: Literal[".json"] = ".json"
-    message: str = "JSON-план для ручной настройки; не импортируется в GP-100."
+    message: str = (
+        "Доступен экспериментальный GP-100 .prst без шаблона; "
+        "импорт Editor и совместимость с устройством ещё не проверены."
+    )
 
 
 class GenerateResponse(StrictModel):

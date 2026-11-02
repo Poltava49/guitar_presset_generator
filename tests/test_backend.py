@@ -12,14 +12,15 @@ from guitar_preset.generator import build_plan, demo_intent
 client = TestClient(app)
 
 
-def test_demo_is_explicit_and_export_is_not_native() -> None:
+def test_demo_is_explicit_and_native_export_is_experimental() -> None:
     response = client.post("/api/generate", json={"prompt": "тяжелый металл", "mode": "demo"})
     assert response.status_code == 200
     result = response.json()
     assert result["plan"]["source"] == "demo"
     assert result["plan"]["intent"]["character"] == "high_gain"
-    assert result["format_status"]["native_export_supported"] is False
-    assert "не родной пресет" in " ".join(result["plan"]["warnings"])
+    assert result["format_status"]["native_export_supported"] is True
+    assert result["format_status"]["hardware_verified"] is False
+    assert "native .prst" in " ".join(result["plan"]["warnings"])
 
 
 @pytest.mark.parametrize(
@@ -38,8 +39,7 @@ def test_output_routing(output: str, amp: bool, cab: bool) -> None:
     assert states["cabinet"] is cab
     encoded = TonePlanJSONAdapter().export(plan)
     assert json.loads(encoded)["format"] == "guitar-tone-plan"
-    with pytest.raises(NotImplementedError):
-        NativeGP100Adapter().export(plan)
+    assert b"<GP-100>" in NativeGP100Adapter().export(plan)
 
 
 @pytest.mark.parametrize(

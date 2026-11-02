@@ -5,7 +5,10 @@ Browser (static HTML/CSS/JS)
   → FastAPI /api/generate
   → local Ollama /api/chat + constrained JSON Schema
   → Pydantic ToneIntent
-  → semantic TonePlan + JSON download
+  → semantic TonePlan
+  → original native compiler (verified IDs, native bounds, nine modules)
+  → GP-100 .prst download without a template
+  → optional JSON plan download
 
 User-owned GP-100 XML + validated ToneIntent
   → inspect_template
@@ -36,15 +39,25 @@ Uploaded presets stay in memory and are not persisted. XML is size-limited to
 single-preset root, product and nine modules must match GP-100. Unknown attributes
 and elements are retained semantically; XML whitespace and attribute order may change.
 
-The native export path requires a supported existing AMP and rejects clean/native
-or amp-input plans. It preserves algorithm IDs and IR references. Scalar mappings
-are conservative starting values, not an audio-accurate transcription of a recording.
-No USB writes or automatic overwrite of device slots are implemented.
+The primary native export path constructs an original nine-module patch with
+factory algorithms and a factory cabinet. Model values cannot inject native IDs,
+XML or controller assignments. It selects Dark Twin / UK 800 / Mess4 LD by
+character and scales bounded semantic controls into native parameters. Sparse
+serialization and the unassigned controller envelope are grounded in several
+independently downloaded exports. The metadata identifies the observed XML target
+profile, not the user's device. See [evidence](standalone-native-evidence.md).
+
+The advanced template-editing path retains its narrower contract: existing
+UK800/Mess4LD, crunch/high-gain and line/return. It preserves the user's algorithms,
+IRs and unknown fields. It does not limit the independent primary download path.
+
+Both paths remain experimental until accepted by official Editor and physical
+GP-100. No USB writes or automatic device-slot overwrites are implemented.
 
 ## Next milestones
 
 1. Import acceptance using a real editor-exported preset for each firmware version.
 2. Verify full factory catalogue, parameter scaling and gain/output normalization.
-3. Support algorithm changes, clean chains and full presets generated without templates.
+3. Expand native choices beyond the verified initial clean/crunch/high-gain catalogue.
 4. Evaluate 20–30 prompts: clean, crunch, high gain, lead, ambient, contradictory requests.
 5. Optional reference-audio analysis only after a separately specified audio workflow.

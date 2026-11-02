@@ -36,7 +36,7 @@ async function refreshExport() {
 $('tone-form').addEventListener('submit', async (event) => {
   event.preventDefault(); showError('error',''); $('generate').disabled = true;
   $('generate').textContent = 'Собираем твой звук…';
-  plan = null; $('result').hidden = true; $('empty').hidden = false; await refreshExport();
+  plan = null; $('download-native').disabled = true; $('native-status').hidden = true; $('result').hidden = true; $('empty').hidden = false; await refreshExport();
   try {
     const body = Object.fromEntries(['prompt','processor','guitar','pickup','output','mode'].map(key => [key,$(key).value]));
     const data = await (await api('/api/generate', body)).json(); plan = data.plan;
@@ -56,7 +56,7 @@ $('tone-form').addEventListener('submit', async (event) => {
     $('warnings').replaceChildren();
     line($('warnings'),'Значения — относительные ориентиры, а не номера параметров GP-100.');
     for (const warning of plan.warnings) line($('warnings'), warning);
-    $('empty').hidden = true; $('result').hidden = false; await refreshExport();
+    $('empty').hidden = true; $('result').hidden = false; await refreshNative(); await refreshExport();
   } catch (error) { showError('error',error.message); }
   finally { $('generate').disabled = false; $('generate').replaceChildren(document.createTextNode('Сгенерировать звук ')); line($('generate'),'↗','span'); }
 });
@@ -85,3 +85,26 @@ fetch('/api/health').then(r => r.json()).then(d => {
   $('status').textContent = `LOCAL API · ${d.model || d.provider || 'READY'}`;
   $('mode').options[0].textContent = d.provider === 'ollama' ? `Локальная нейросеть · ${d.model}` : `AI · ${d.model}`;
 }).catch(() => { $('status').textContent = 'API недоступен'; });
+
+async function refreshNative() {
+  $('download-native').disabled = true;
+  if (!plan) return;
+  $('native-status').replaceChildren();
+  try {
+    const data = await (await api('/api/preset/preview', {intent:plan.intent,output:plan.output})).json();
+    line($('native-status'), 'Native .prst · исходный файл не нужен');
+    line($('native-status'), data.preset.effects.map(e => `${e.module}: ${e.name} ${e.enabled ? 'ON' : 'BYPASS'}`).join(' → '));
+    for (const text of data.warnings) line($('native-status'), text);
+    $('download-native').disabled = false;
+  } catch (error) { line($('native-status'), error.message); }
+  $('native-status').hidden = false;
+}
+$('download-native').addEventListener('click', async () => {
+  if (!plan) return;
+  $('download-native').disabled = true;
+  try {
+    const response = await api('/api/preset/export', {intent:plan.intent,output:plan.output});
+    download(await response.blob(), 'tonecraft.prst');
+  } catch (error) { showError('error', error.message); }
+  finally { $('download-native').disabled = false; }
+});

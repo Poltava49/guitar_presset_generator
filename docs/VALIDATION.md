@@ -27,7 +27,7 @@ prove musical accuracy. Song-reference grounding and actual listening remain nee
 
 ## Automated and manual boundaries
 
-49 automated tests passed, with approximately 92% branch-aware coverage. Ruff,
+93 automated tests passed, with approximately 94% branch-aware coverage. Ruff,
 formatting, strict mypy, Bandit, dotenv-linter and pip-audit passed. GitHub CI ran
 tests on Python 3.12, 3.13 and 3.14, plus quality/security/Markdown checks.
 
@@ -35,3 +35,14 @@ Frontend JavaScript syntax and HTTP delivery were checked. Browser visual and
 interactive QA was unavailable because this session exposed no browser surface.
 No native file was imported into the official GP-100 Editor or physical processor.
 Synthetic XML tests do not replace that acceptance check.
+
+## Standalone export update
+
+The exact prompt “Хочу звук гитары как у metallica-master of puppets” returned
+HTTP200 after70.2seconds using local Qwen, with character high_gain, gain65,
+delay_mix0 and reverb_mix5. This is an inspired suggestion, not a listening score.
+
+The original standalone native serializer was independently cross-checked against
+the official catalogue across27 character/output/extreme-control combinations and
+864 parameter values. The user no longer needs to supply a base preset.
+Acceptance by official Editor and actual hardware remains unverified.

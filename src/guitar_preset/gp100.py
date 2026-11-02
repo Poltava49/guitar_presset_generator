@@ -84,6 +84,7 @@ class InspectedEffect(TypedDict):
     code: int
     enabled: bool
     editable_parameters: list[str]
+    routing_position: int | None
 
 
 class TemplateInspection(TypedDict):
@@ -107,17 +108,25 @@ def inspect_template(template: bytes) -> TemplateInspection:
             int(effect.attrib["effectCode"]),
         )
         entry = CATALOG.get((module, code))
+        try:
+            position = int(effect.get("x", ""))
+        except ValueError:
+            position = None
         effects.append(
             {
                 "module": module,
                 "name": effect.get("effectName", ""),
                 "code": code,
                 "enabled": effect.get("effectState") == "1",
+                "routing_position": position,
                 "editable_parameters": [p for p in entry[1] if (module, p) != ("DLY", "Time")]
                 if entry
                 else [],
             }
         )
+    effects.sort(
+        key=lambda item: item["routing_position"] if item["routing_position"] is not None else 9999
+    )
     return {
         "processor": "Valeton GP-100",
         "firmware": info.get("firmware"),
