@@ -11,7 +11,6 @@
 | mypy | types | Статическая проверка типов |
 | security | Security | Bandit для исходников и pip-audit для зависимостей |
 | markdownlint | Markdown | Структура Markdown |
-| Node built-in tests | Audio preview, Node24 | WAV bounds, playback lifecycle and mock audio graph |
 | dotenv-linter | dotenv | Синтаксис `.env.example` |
 | sql-check, chktex | Не добавлены | В проекте нет SQL и LaTeX |
 | gpt-reviewer | Не добавлен | Внешний AI-review требует отдельной настройки доступа и секретов |
@@ -21,7 +20,7 @@
 
 ## Локально
 
-Установите Node.js24 для JS-проверок, активируйте `.venv`, установите dev-зависимости и выполните `make check`.
+Активируйте `.venv`, установите dev-зависимости и выполните `make check`.
 `make format` применяет форматирование. `make test-cov` печатает пропущенные строки и создаёт `coverage.xml`.
 Не уменьшайте порог покрытия ради зелёного CI: добавляйте проверки важных сценариев или обосновывайте исключение в PR.
 
