@@ -36,10 +36,10 @@ async function refreshExport() {
 $('tone-form').addEventListener('submit', async (event) => {
   event.preventDefault(); showError('error',''); $('generate').disabled = true;
   $('generate').textContent = 'Собираем твой звук…';
-  plan = null; window.tonePreviewUI.setPlan(null); $('download-native').disabled = true; $('native-status').hidden = true; $('result').hidden = true; $('empty').hidden = false; await refreshExport();
+  plan = null; $('download-native').disabled = true; $('native-status').hidden = true; $('result').hidden = true; $('empty').hidden = false; await refreshExport();
   try {
     const body = Object.fromEntries(['prompt','processor','guitar','pickup','output','mode'].map(key => [key,$(key).value]));
-    const data = await (await api('/api/generate', body)).json(); plan = data.plan; window.tonePreviewUI.setPlan(plan);
+    const data = await (await api('/api/generate', body)).json(); plan = data.plan;
     $('tone-name').textContent = plan.intent.name; $('screen-name').textContent = plan.intent.name.toUpperCase();
     $('explanation').textContent = plan.intent.explanation;
     $('source').textContent = plan.source === 'demo' ? 'ДЕМО · ПРАВИЛА' : 'AI · НЕЙРОСЕТЬ';

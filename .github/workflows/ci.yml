@@ -38,17 +38,6 @@ jobs:
           path: coverage.xml
           if-no-files-found: ignore
 
-  audio:
-    name: Audio preview (Node 24)
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-      - run: make test-audio
-
   quality:
     name: ${{ matrix.check }}
     runs-on: ubuntu-latest
